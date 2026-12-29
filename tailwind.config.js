@@ -17,7 +17,9 @@ export default {
 		},
 		extend: {
 			fontFamily: {
+				'serif': ['Cormorant Garamond', 'Playfair Display', 'Georgia', 'serif'],
 				'playfair': ['Playfair Display', 'serif'],
+				'cormorant': ['Cormorant Garamond', 'serif'],
 				'inter': ['Inter', 'sans-serif'],
 			},
 			colors: {
@@ -87,6 +89,16 @@ export default {
 					700: '#8a6642',
 					800: '#70543a',
 					900: '#5a4530',
+				},
+				ivory: {
+					DEFAULT: '#F5F2EB',
+					soft: '#FAF8F3',
+					stone: '#EAE4D7',
+				},
+				forest: {
+					DEFAULT: '#2C4C32',
+					deep: '#1B3022',
+					sage: '#4A6B4E',
 				}
 			},
 			borderRadius: {
