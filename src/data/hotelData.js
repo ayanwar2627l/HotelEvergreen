@@ -51,7 +51,7 @@ export const ROOMS_DATA = [
     id: "deluxe-ac-room",
     name: "Deluxe AC Room",
     category: "Signature Stay",
-    price: "₹2,500",
+    price: "₹2,000",
     priceNote: "per night",
     capacity: "2 Adults",
     bedType: "King Size Bed",

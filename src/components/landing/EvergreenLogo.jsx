@@ -7,7 +7,9 @@ const EvergreenLogo = ({ variant = "dark", className = "" }) => {
   const subColor = isLight ? "text-[#D9C5A0]" : "text-[#5A6258]";
 
   return (
-    <div className={`inline-flex items-center gap-3 select-none ${className}`}>
+    <div
+      className={`inline-flex items-center gap-2 sm:gap-3 select-none min-w-0 ${className}`}
+    >
       {/* Botanical Architectural Emblem */}
       <svg
         width="40"
@@ -16,7 +18,7 @@ const EvergreenLogo = ({ variant = "dark", className = "" }) => {
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="w-9 h-9 sm:w-10 sm:h-10 flex-shrink-0"
+        className="w-8 h-8 sm:w-10 sm:h-10 flex-shrink-0"
       >
         <circle
           cx="22"
@@ -33,12 +35,10 @@ const EvergreenLogo = ({ variant = "dark", className = "" }) => {
           strokeWidth="0.75"
           strokeOpacity="0.65"
         />
-        {/* Stylized Evergreen Pine / Canopy */}
         <path
           d="M22 9.5L15.2 18.5H19.1L13.5 26H18.4L12.5 32.5H31.5L25.6 26H30.5L24.9 18.5H28.8L22 9.5Z"
           fill={treeFill}
         />
-        {/* Subtle Gold Horizon / Trunk Accent */}
         <line
           x1="22"
           y1="26"
@@ -51,14 +51,14 @@ const EvergreenLogo = ({ variant = "dark", className = "" }) => {
       </svg>
 
       {/* Wordmark */}
-      <div className="leading-none">
+      <div className="leading-none min-w-0">
         <span
-          className={`font-cormorant text-lg sm:text-xl font-semibold uppercase tracking-[0.2em] block ${titleColor}`}
+          className={`font-cormorant text-[15px] sm:text-xl font-semibold uppercase tracking-[0.12em] sm:tracking-[0.2em] whitespace-nowrap block ${titleColor}`}
         >
           Hotel Evergreen
         </span>
         <span
-          className={`text-[10px] uppercase tracking-[0.2em] block mt-1 ${subColor}`}
+          className={`text-[9px] sm:text-[10px] uppercase tracking-[0.15em] sm:tracking-[0.2em] whitespace-nowrap hidden sm:block mt-1 ${subColor}`}
         >
           Valmiki Nagar, Bihar
         </span>

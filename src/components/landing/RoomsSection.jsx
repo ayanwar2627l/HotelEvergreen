@@ -10,8 +10,21 @@ import {
 } from "@/components/ui/dialog";
 import { ROOMS_DATA } from "@/data/hotelData";
 
+const ROOM_FILTERS = [
+  { id: "all", label: "All Rooms" },
+  { id: "ac", label: "AC & Suites" },
+  { id: "family", label: "Family Stays" },
+];
+
 const RoomsSection = () => {
   const [selectedRoom, setSelectedRoom] = useState(null);
+  const [roomFilter, setRoomFilter] = useState("all");
+
+  const filteredRooms = ROOMS_DATA.filter((room) => {
+    if (roomFilter === "ac") return room.id !== "non-ac-room";
+    if (roomFilter === "family") return room.id.includes("family-suite");
+    return true;
+  });
 
   const getRoomWhatsAppHref = (roomName) =>
     `https://wa.me/7782935050?text=${encodeURIComponent(
@@ -24,13 +37,13 @@ const RoomsSection = () => {
       className="py-20 sm:py-28 lg:py-32 bg-[#FAF8F3] border-y border-[#E3DAC9]/70"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
+        {/* Section Header + Dynamic Filter Pills */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.7 }}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 sm:mb-16"
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-14"
         >
           <div className="max-w-2xl">
             <p className="text-[11px] uppercase tracking-[0.24em] text-[#2C4C32] font-semibold mb-3">
@@ -41,15 +54,31 @@ const RoomsSection = () => {
               <span className="italic text-[#2C4C32]">for Calm</span>
             </h2>
           </div>
-          <p className="text-[#5A6258] text-sm sm:text-base max-w-md font-light leading-relaxed">
-            Choose from clean Non-AC rooms, Deluxe AC rooms, and spacious
-            Family Suites tailored for couples, families, and forest explorers.
-          </p>
+
+          <div className="flex flex-wrap gap-2">
+            {ROOM_FILTERS.map((filter) => {
+              const active = roomFilter === filter.id;
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  onClick={() => setRoomFilter(filter.id)}
+                  className={`px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-medium transition-all duration-300 ${
+                    active
+                      ? "bg-[#2C4C32] text-[#FAF8F3] shadow-sm"
+                      : "bg-[#F5F2EB] text-[#5A6258] border border-[#E3DAC9] hover:border-[#2C4C32]/40 hover:text-[#1C241E]"
+                  }`}
+                >
+                  {filter.label}
+                </button>
+              );
+            })}
+          </div>
         </motion.div>
 
         {/* Room Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-          {ROOMS_DATA.map((room, idx) => (
+          {filteredRooms.map((room, idx) => (
             <motion.article
               key={room.id}
               initial={{ opacity: 0, y: 24 }}

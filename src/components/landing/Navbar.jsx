@@ -34,13 +34,13 @@ const Navbar = () => {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <nav
           aria-label="Primary Navigation"
-          className="flex items-center justify-between h-16 sm:h-[72px] gap-4"
+          className="flex items-center justify-between h-14 sm:h-[72px] gap-2 sm:gap-4 flex-nowrap"
         >
           {/* Brand Logo */}
           <a
             href="#home"
             onClick={(e) => handleNavClick(e, "#home")}
-            className="flex-shrink-0 group transition-opacity hover:opacity-90"
+            className="flex-shrink-0 min-w-0 group transition-opacity hover:opacity-90"
           >
             <EvergreenLogo variant="dark" />
           </a>
@@ -61,14 +61,15 @@ const Navbar = () => {
           </ul>
 
           {/* Desktop CTA + Mobile Actions */}
-          <div className="flex items-center gap-2.5 flex-shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
             <a
               href={HOTEL_INFO.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center bg-[#2C4C32] hover:bg-[#1B3022] text-[#FAF8F3] text-[11px] uppercase tracking-[0.15em] font-medium px-4 sm:px-6 py-2.5 rounded-full transition-all duration-300 shadow-sm hover:shadow-md whitespace-nowrap"
+              className="inline-flex items-center justify-center bg-[#2C4C32] hover:bg-[#1B3022] text-[#FAF8F3] text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.15em] font-medium px-3.5 sm:px-6 py-2 sm:py-2.5 rounded-full transition-all duration-300 shadow-sm hover:shadow-md whitespace-nowrap"
             >
-              Book Your Stay
+              <span className="sm:hidden">Book</span>
+              <span className="hidden sm:inline">Book Your Stay</span>
             </a>
 
             <button
@@ -76,7 +77,7 @@ const Navbar = () => {
               onClick={() => setMobileOpen((prev) => !prev)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
-              className="lg:hidden p-2 rounded-full text-[#1C241E] hover:bg-[#EAE4D7] transition-colors"
+              className="lg:hidden p-2 rounded-full text-[#1C241E] hover:bg-[#EAE4D7] transition-colors flex-shrink-0"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>

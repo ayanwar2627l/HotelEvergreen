@@ -41,6 +41,7 @@ const HeroSection = () => {
   const [isPaused, setIsPaused] = useState(false);
   const [selectedRoomId, setSelectedRoomId] = useState(ROOMS_DATA[1].id);
   const [guests, setGuests] = useState("2 Adults");
+  const [nights, setNights] = useState(1);
   const [checkIn, setCheckIn] = useState("");
 
   useEffect(() => {
@@ -61,7 +62,12 @@ const HeroSection = () => {
   const selectedRoom =
     ROOMS_DATA.find((r) => r.id === selectedRoomId) || ROOMS_DATA[1];
 
-  const bookingMessage = `Hello Hotel Evergreen, I would like to book the ${selectedRoom.name} (${selectedRoom.price}/night) for ${guests}${
+  const numericPrice = Number(selectedRoom.price.replace(/[^0-9]/g, "")) || 0;
+  const totalEstimate = `₹${(numericPrice * nights).toLocaleString("en-IN")}`;
+
+  const bookingMessage = `Hello Hotel Evergreen, I would like to book the ${selectedRoom.name} (${selectedRoom.price}/night) for ${guests}, ${nights} ${
+    nights === 1 ? "night" : "nights"
+  } (est. ${totalEstimate})${
     checkIn ? ` starting ${checkIn}` : ""
   }. Please share availability.`;
 
@@ -227,7 +233,7 @@ const HeroSection = () => {
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 mb-4">
                 {/* Room Selector */}
                 <label className="block min-w-0 rounded-2xl bg-[#F5F2EB] border border-[#E3DAC9] px-3.5 py-2.5 focus-within:border-[#2C4C32] transition-colors">
                   <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-[#5A6258] font-semibold mb-1">
@@ -265,6 +271,34 @@ const HeroSection = () => {
                   </select>
                 </label>
 
+                {/* Nights Stepper */}
+                <div className="min-w-0 rounded-2xl bg-[#F5F2EB] border border-[#E3DAC9] px-3.5 py-2.5 flex flex-col justify-between">
+                  <span className="text-[10px] uppercase tracking-[0.16em] text-[#5A6258] font-semibold mb-1">
+                    Nights
+                  </span>
+                  <div className="flex items-center justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setNights((n) => Math.max(1, n - 1))}
+                      aria-label="Decrease nights"
+                      className="w-6 h-6 rounded-full bg-[#FAF8F3] border border-[#D9C5A0] text-[#1C241E] text-sm font-semibold flex items-center justify-center hover:bg-[#EAE4D7] transition-colors"
+                    >
+                      −
+                    </button>
+                    <span className="text-sm font-semibold text-[#1C241E]">
+                      {nights} {nights === 1 ? "Night" : "Nights"}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setNights((n) => Math.min(14, n + 1))}
+                      aria-label="Increase nights"
+                      className="w-6 h-6 rounded-full bg-[#FAF8F3] border border-[#D9C5A0] text-[#1C241E] text-sm font-semibold flex items-center justify-center hover:bg-[#EAE4D7] transition-colors"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
                 {/* Check-in Date */}
                 <label className="block min-w-0 rounded-2xl bg-[#F5F2EB] border border-[#E3DAC9] px-3.5 py-2.5 focus-within:border-[#2C4C32] transition-colors">
                   <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-[#5A6258] font-semibold mb-1">
@@ -288,7 +322,7 @@ const HeroSection = () => {
                   className="flex-1 min-h-[46px] inline-flex items-center justify-center gap-2.5 bg-[#2C4C32] hover:bg-[#1B3022] text-[#FAF8F3] px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.16em] font-medium transition-all duration-300 shadow-sm hover:shadow-md"
                 >
                   <Calendar className="w-4 h-4 flex-shrink-0" />
-                  <span>Book Your Stay · {selectedRoom.price}</span>
+                  <span>Book Your Stay · {totalEstimate}</span>
                 </a>
 
                 <a
